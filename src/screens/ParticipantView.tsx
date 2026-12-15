@@ -90,12 +90,19 @@ export function ParticipantView({ code }: { code: string }) {
 
   return (
     <div className="wall-texture flex min-h-full flex-col">
-      <header className="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur-md">
+      <header
+        className={cx(
+          'sticky top-0 z-30 border-b backdrop-blur-md',
+          room.phase === 'awards'
+            ? 'border-white/10 bg-night/90 text-paper'
+            : 'border-line bg-paper/90',
+        )}
+      >
         <div className="flex items-center gap-2 px-4 py-2.5">
           <LogoMark className="h-7 w-7" />
           <div className="min-w-0">
             <p className="truncate text-[13px] font-semibold leading-tight tracking-[-0.01em]">{room.topic}</p>
-            <p className="text-[10px] uppercase tracking-[0.16em] text-stone">
+            <p className={cx('text-[10px] uppercase tracking-[0.16em]', room.phase === 'awards' ? 'text-paper/40' : 'text-stone')}>
               Round {room.round} · {PHASE_LABEL[room.phase]}
             </p>
           </div>
@@ -103,14 +110,26 @@ export function ParticipantView({ code }: { code: string }) {
             {room.phase === 'drawing' && room.timerEndsAt ? (
               <ParticipantTimer timerEndsAt={room.timerEndsAt} />
             ) : null}
-            <span className="hidden rounded-full border border-line bg-white/70 px-2.5 py-1 text-[11.5px] text-ink-soft sm:inline">
+            <span
+              className={cx(
+                'hidden rounded-full border px-2.5 py-1 text-[11.5px] sm:inline',
+                room.phase === 'awards'
+                  ? 'border-white/20 bg-white/10 text-paper/80'
+                  : 'border-line bg-white/70 text-ink-soft',
+              )}
+            >
               {me.nickname}
             </span>
             <button
               onClick={leave}
               aria-label="나가기"
               title="나가기"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-stone transition-colors hover:bg-black/5 hover:text-ink"
+              className={cx(
+                'inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors',
+                room.phase === 'awards'
+                  ? 'text-paper/50 hover:bg-white/10 hover:text-paper'
+                  : 'text-stone hover:bg-black/5 hover:text-ink',
+              )}
             >
               <LogOut size={15} />
             </button>
@@ -641,7 +660,7 @@ function GalleryStage({
         <p className="text-[12px] leading-relaxed text-stone">
           {myVoteId
             ? '투표했어요. 다른 작품을 누르면 표를 옮길 수 있습니다.'
-            : '작품마다 이모지로 반응하고, 가장 마음에 드는 한 작품에 투표해 주세요.'}
+            : '이모지로 반응하고, 가장 마음에 드는 작품에 한 표를 주세요.'}
         </p>
       </div>
 

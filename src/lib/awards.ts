@@ -52,7 +52,8 @@ export function computeAwards(artworks: Artwork[], votes: Vote[], reactions: Rea
   const specials = {
     relate: pickBest((entry) => entry.reactions.relate),
     naming: pickBest((entry) => entry.reactions.clap),
-    picasso: pickBest((entry) => entry.reactions.fire * 1000 + entry.totalReactions),
+    // 올해의 피카소상: 🔥 최다. 🔥가 하나도 없으면 전체 반응이 가장 많은 작품.
+    picasso: pickBest((entry) => entry.reactions.fire) ?? pickBest((entry) => entry.totalReactions),
   };
 
   return {

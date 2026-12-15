@@ -58,7 +58,7 @@ export function InvitePanel({ code, compact = false }: { code: string; compact?:
   const { copied, copy } = useCopy();
 
   return (
-    <div className={cx('flex flex-col items-center', compact ? 'gap-3' : 'gap-5')}>
+    <div className={cx('flex w-full flex-col items-center', compact ? 'gap-3' : 'gap-5')}>
       <div className={cx('rounded-2xl bg-white p-3 shadow-[0_18px_40px_-28px_rgba(27,25,23,0.7)]', compact && 'p-2')}>
         <QRCodeSVG value={url} size={compact ? 148 : 232} level="M" marginSize={0} bgColor="#ffffff" fgColor="#1b1917" />
       </div>

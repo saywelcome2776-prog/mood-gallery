@@ -271,7 +271,7 @@ export const DrawingCanvas = React.forwardRef<DrawingCanvasHandle, DrawingCanvas
         </div>
 
         <div className="mt-4 space-y-3">
-          <div className="grid grid-cols-12 gap-1.5">
+          <div className="grid grid-cols-6 gap-2">
             {COLORS.map((item) => {
               const selected = color === item.value && tool !== 'eraser';
               return (

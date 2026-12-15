@@ -1,4 +1,4 @@
-import { Crown, Flame, HeartHandshake, PenLine, Sparkles, Trophy } from 'lucide-react';
+import { Crown, Sparkles } from 'lucide-react';
 import type { AwardEntry, AwardResults } from '../lib/types';
 import { cx } from './ui';
 
@@ -61,7 +61,8 @@ function PlaceCard({
               {entry.artwork.caption || '제목 없음'}
             </p>
             <p className="mt-1 text-[11.5px] text-paper/50">
-              {entry.artwork.nickname} · {entry.votes}표 · 반응 {entry.totalReactions}
+              {entry.artwork.nickname}
+              {variant === 'host' ? ` · ${entry.votes}표 · 반응 ${entry.totalReactions}` : ` · ${entry.votes}표`}
             </p>
           </div>
         ) : (
@@ -90,13 +91,11 @@ function PlaceCard({
 }
 
 function SpecialCard({
-  icon: Icon,
   title,
   entry,
   revealed,
   variant,
 }: {
-  icon: typeof Trophy;
   title: string;
   entry: AwardEntry | null;
   revealed: boolean;
@@ -104,10 +103,7 @@ function SpecialCard({
 }) {
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
-      <div className="flex items-center gap-2 text-[#e2c583]">
-        <Icon size={14} />
-        <p className="text-[12px] font-semibold tracking-tight">{title}</p>
-      </div>
+      <p className="text-[12.5px] font-semibold tracking-tight text-[#e2c583]">{title}</p>
       <div className="mt-3 flex items-center gap-3">
         <div className="h-14 w-14 shrink-0 overflow-hidden rounded bg-[#f7f4ee] p-1">
           {revealed && entry ? (
@@ -155,9 +151,9 @@ export function AwardsStage({
 }) {
   const host = variant === 'host';
   const specials = [
-    { icon: HeartHandshake, title: '🏆 현실공감상', entry: awards.specials.relate },
-    { icon: PenLine, title: '✍️ 베스트 네이밍상', entry: awards.specials.naming },
-    { icon: Flame, title: '🎨 올해의 피카소상', entry: awards.specials.picasso },
+    { title: '🏆 현실공감상', entry: awards.specials.relate },
+    { title: '✍️ 베스트 네이밍상', entry: awards.specials.naming },
+    { title: '🎨 올해의 피카소상', entry: awards.specials.picasso },
   ];
 
   return (
@@ -212,7 +208,6 @@ export function AwardsStage({
                 {specials.map((item) => (
                   <SpecialCard
                     key={item.title}
-                    icon={item.icon}
                     title={item.title}
                     entry={item.entry}
                     revealed={revealStage >= 4}

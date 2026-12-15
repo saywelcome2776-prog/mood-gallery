@@ -58,7 +58,7 @@ export function TimerDisplay({
       <div
         className={cx(
           'overflow-hidden rounded-full',
-          size === 'hero' ? 'h-[6px] w-full max-w-[520px]' : 'h-[3px] w-full max-w-[280px]',
+          size === 'hero' ? 'h-[6px] w-full max-w-[520px]' : 'h-[3px] w-full',
           tone === 'dark' ? 'bg-white/15' : 'bg-line',
         )}
       >

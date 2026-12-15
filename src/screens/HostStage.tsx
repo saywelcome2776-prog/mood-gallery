@@ -145,7 +145,7 @@ export function HostStage({ code }: { code: string }) {
                 <Power size={13} /> 방 종료
               </Button>
               <Button
-                variant="accent"
+                variant={room.revealStage >= 4 ? 'dark' : 'accent'}
                 size="md"
                 onClick={advance}
                 disabled={room.revealStage >= 4 || busy || !canControl}
