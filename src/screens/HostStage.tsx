@@ -140,10 +140,10 @@ export function HostStage({ code }: { code: string }) {
           />
           <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-end justify-between gap-4 p-5">
             <div className="pointer-events-auto flex items-center gap-2">
-              <span className="rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 font-mono text-[12px] tracking-[0.2em] text-paper/70">
+              <span className="rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 font-mono text-[12px] tracking-[0.2em] text-ink/70">
                 {room.code}
               </span>
-              <span className="hidden text-[11.5px] text-paper/35 sm:inline">Round {room.round}</span>
+              <span className="hidden text-[11.5px] text-ink/35 sm:inline">Round {room.round}</span>
             </div>
             <div className="pointer-events-auto flex items-center gap-2">
               <Button variant="dark" size="sm" onClick={() => setCloseOpen(true)}>

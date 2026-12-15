@@ -100,7 +100,7 @@ export function ParticipantView({ code }: { code: string }) {
         className={cx(
           'sticky top-0 z-30 border-b backdrop-blur-md',
           room.phase === 'awards'
-            ? 'border-white/10 bg-night/90 text-paper'
+            ? 'border-white/10 bg-night/90 text-ink'
             : 'border-line bg-paper/90',
         )}
       >
@@ -108,7 +108,7 @@ export function ParticipantView({ code }: { code: string }) {
           <LogoMark className="h-7 w-7" />
           <div className="min-w-0">
             <p className="truncate text-[13px] font-semibold leading-tight tracking-[-0.01em]">{room.topic}</p>
-            <p className={cx('text-[10px] uppercase tracking-[0.16em]', room.phase === 'awards' ? 'text-paper/40' : 'text-stone')}>
+            <p className={cx('text-[10px] uppercase tracking-[0.16em]', room.phase === 'awards' ? 'text-ink/40' : 'text-stone')}>
               Round {room.round} · {PHASE_LABEL[room.phase]}
             </p>
           </div>
@@ -120,7 +120,7 @@ export function ParticipantView({ code }: { code: string }) {
               className={cx(
                 'hidden rounded-full border px-2.5 py-1 text-[11.5px] sm:inline',
                 room.phase === 'awards'
-                  ? 'border-white/20 bg-white/10 text-paper/80'
+                  ? 'border-white/20 bg-white/10 text-ink/80'
                   : 'border-line bg-surface text-ink-soft',
               )}
             >
@@ -133,7 +133,7 @@ export function ParticipantView({ code }: { code: string }) {
               className={cx(
                 'inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors',
                 room.phase === 'awards'
-                  ? 'text-paper/50 hover:bg-white/10 hover:text-paper'
+                  ? 'text-ink/50 hover:bg-white/10 hover:text-ink'
                   : 'text-stone hover:bg-black/5 hover:text-ink',
               )}
             >
@@ -227,7 +227,7 @@ const PHASE_LABEL = {
 
 function FooterNote() {
   return (
-    <p className="text-center text-[11px] leading-relaxed text-paper/25">
+    <p className="text-center text-[11px] leading-relaxed text-ink/25">
       수업이 끝나면 강사가 데이터를 비웁니다 · 남는 그림은 없어요
     </p>
   );

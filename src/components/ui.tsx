@@ -13,7 +13,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
   accent: 'bg-accent text-white hover:bg-[#e01a7f] active:scale-[0.985] shadow-[0_12px_28px_-14px_rgba(255,46,147,0.75)]',
   outline: 'bg-transparent text-ink border border-line hover:border-accent/50 hover:bg-white/[0.06]',
   ghost: 'bg-transparent text-stone hover:text-ink hover:bg-white/[0.06]',
-  dark: 'bg-white/10 text-paper border border-white/25 hover:bg-white/20 backdrop-blur',
+  dark: 'bg-white/10 text-ink border border-white/25 hover:bg-white/20 backdrop-blur',
 };
 
 const SIZES: Record<ButtonSize, string> = {
@@ -206,19 +206,19 @@ export function Modal({
           'relative w-full overflow-y-auto overscroll-contain rounded-t-3xl sm:rounded-3xl anim-up',
           'max-h-[92vh]',
           widths[width],
-          dark ? 'bg-night text-paper border border-white/10' : 'bg-paper text-ink shadow-2xl',
+          dark ? 'bg-night text-ink border border-white/10' : 'bg-paper text-ink shadow-2xl',
         )}
       >
         {(title || subtitle) && (
           <div className={cx('flex items-start justify-between gap-4 px-6 pt-6', !subtitle && 'pb-1')}>
             <div>
               {title ? (
-                <h2 className={cx('text-[19px] font-semibold tracking-[-0.02em]', dark && 'text-paper')}>
+                <h2 className={cx('text-[19px] font-semibold tracking-[-0.02em]', dark && 'text-ink')}>
                   {title}
                 </h2>
               ) : null}
               {subtitle ? (
-                <p className={cx('mt-1 text-[13px]', dark ? 'text-paper/60' : 'text-stone')}>{subtitle}</p>
+                <p className={cx('mt-1 text-[13px]', dark ? 'text-ink/60' : 'text-stone')}>{subtitle}</p>
               ) : null}
             </div>
             <button
@@ -226,7 +226,7 @@ export function Modal({
               aria-label="닫기"
               className={cx(
                 'mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors',
-                dark ? 'text-paper/60 hover:bg-white/10 hover:text-paper' : 'text-stone hover:bg-white/10 hover:text-ink',
+                dark ? 'text-ink/60 hover:bg-white/10 hover:text-ink' : 'text-stone hover:bg-white/10 hover:text-ink',
               )}
             >
               <X size={18} />

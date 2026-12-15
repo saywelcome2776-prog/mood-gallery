@@ -47,7 +47,7 @@ function PlaceCard({
               revealed && 'anim-pop',
             )}
           >
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-paper/25">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/25">
               {revealed ? '수상자 없음' : '???'}
             </span>
           </div>
@@ -57,16 +57,16 @@ function PlaceCard({
       <div className="min-h-[54px] text-center">
         {revealed && entry ? (
           <div className="anim-up">
-            <p className={cx('text-[14px] font-semibold leading-snug', isFirst ? 'text-[#fde047]' : 'text-paper/90')}>
+            <p className={cx('text-[14px] font-semibold leading-snug', isFirst ? 'text-[#fde047]' : 'text-ink/90')}>
               {entry.artwork.caption || '제목 없음'}
             </p>
-            <p className="mt-1 text-[11.5px] text-paper/50">
+            <p className="mt-1 text-[11.5px] text-ink/50">
               {entry.artwork.nickname}
               {variant === 'host' ? ` · ${entry.votes}표 · 반응 ${entry.totalReactions}` : ` · ${entry.votes}표`}
             </p>
           </div>
         ) : (
-          <p className="text-[12px] text-paper/25">{revealed ? '—' : `${meta.label} 발표 전`}</p>
+          <p className="text-[12px] text-ink/25">{revealed ? '—' : `${meta.label} 발표 전`}</p>
         )}
       </div>
 
@@ -80,7 +80,7 @@ function PlaceCard({
         <span
           className={cx(
             'font-mono text-[13px] tracking-[0.2em]',
-            isFirst && revealed ? 'text-[#fde047]' : 'text-paper/45',
+            isFirst && revealed ? 'text-[#fde047]' : 'text-ink/45',
           )}
         >
           {meta.label}
@@ -119,19 +119,19 @@ function SpecialCard({
               draggable={false}
             />
           ) : (
-            <span className="text-[11px] text-paper/25">?</span>
+            <span className="text-[11px] text-ink/25">?</span>
           )}
         </div>
         <div className="min-w-0">
           {revealed && entry ? (
             <div className="anim-up">
-              <p className={cx('truncate font-semibold text-paper/90', variant === 'host' ? 'text-[13.5px]' : 'text-[12.5px]')}>
+              <p className={cx('truncate font-semibold text-ink/90', variant === 'host' ? 'text-[13.5px]' : 'text-[12.5px]')}>
                 {entry.artwork.caption || '제목 없음'}
               </p>
-              <p className="mt-0.5 truncate text-[11.5px] text-paper/45">{entry.artwork.nickname}</p>
+              <p className="mt-0.5 truncate text-[11.5px] text-ink/45">{entry.artwork.nickname}</p>
             </div>
           ) : (
-            <p className="text-[11.5px] text-paper/30">{revealed ? '해당 작품 없음' : '발표 전'}</p>
+            <p className="text-[11.5px] text-ink/30">{revealed ? '해당 작품 없음' : '발표 전'}</p>
           )}
         </div>
       </div>
@@ -160,10 +160,10 @@ export function AwardsStage({
   ];
 
   return (
-    <div className="night-wall min-h-full text-paper">
+    <div className="night-wall min-h-full text-ink">
       <div className={cx('mx-auto w-full', host ? 'max-w-[1180px] px-8 pb-28 pt-10' : 'max-w-md px-5 py-7')}>
         <div className={cx('flex items-center justify-between gap-4', host ? 'mx-auto max-w-[1040px]' : '')}>
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.3em] text-paper/40">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.3em] text-ink/40">
             Round {round} · Awards
           </p>
           <p className="inline-flex items-center gap-1.5 text-[11px] text-[#fde047]">
@@ -176,7 +176,7 @@ export function AwardsStage({
             <h1 className={cx('font-semibold leading-none tracking-[-0.04em]', host ? 'text-[clamp(34px,4.4vw,52px)]' : 'text-[26px]')}>
               오늘의 시상식
             </h1>
-            <p className={cx('mt-3 text-paper/45', host ? 'text-[14px]' : 'text-[12.5px]')}>
+            <p className={cx('mt-3 text-ink/45', host ? 'text-[14px]' : 'text-[12.5px]')}>
               투표 {awards.totalVotes}표 · 반응 {awards.totalReactions}개
               {awards.ranked.length > 0 ? ` · 작품 ${awards.ranked.length}점` : ''}
             </p>
@@ -186,8 +186,8 @@ export function AwardsStage({
 
         {!hasArtworks ? (
           <div className="mt-16 text-center">
-            <p className="text-[15px] text-paper/60">아직 걸린 작품이 없어요.</p>
-            <p className="mt-2 text-[13px] text-paper/35">참여자들이 출품하면 여기에 순위가 나타납니다.</p>
+            <p className="text-[15px] text-ink/60">아직 걸린 작품이 없어요.</p>
+            <p className="mt-2 text-[13px] text-ink/35">참여자들이 출품하면 여기에 순위가 나타납니다.</p>
           </div>
         ) : (
           <>
@@ -206,7 +206,7 @@ export function AwardsStage({
             <div className={cx('mx-auto mt-8 h-px w-full bg-white/10', host ? 'max-w-[1040px]' : '')} />
 
             <div className={cx('mt-6', host ? 'mx-auto max-w-[1040px]' : '')}>
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.28em] text-paper/35">Special Awards</p>
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.28em] text-ink/35">Special Awards</p>
               <div className={cx('mt-3 grid gap-2.5', host ? 'grid-cols-3' : 'grid-cols-1')}>
                 {specials.map((item) => (
                   <SpecialCard
@@ -221,7 +221,7 @@ export function AwardsStage({
             </div>
 
             {revealStage < 4 ? (
-              <p className={cx('mt-8 text-center text-paper/30', host ? 'text-[12.5px]' : 'text-[11.5px]')}>
+              <p className={cx('mt-8 text-center text-ink/30', host ? 'text-[12.5px]' : 'text-[11.5px]')}>
                 {revealStage === 0
                   ? '무대에서 ‘다음 단계’를 누르면 3위부터 차례로 공개됩니다.'
                   : '조금만 기다려 주세요 — 다음 수상자를 준비하고 있어요.'}

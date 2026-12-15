@@ -25,7 +25,7 @@ export function TimerDisplay({
         className={cx(
           'inline-flex h-9 items-center gap-1.5 rounded-full border px-3 font-mono text-[13px] tabular',
           tone === 'dark'
-            ? 'border-white/20 bg-white/10 text-paper'
+            ? 'border-white/20 bg-white/10 text-ink'
             : urgent || done
               ? 'border-gold/50 bg-[#3a2a0a] text-gold'
               : 'border-line bg-surface text-ink',
@@ -39,7 +39,7 @@ export function TimerDisplay({
 
   return (
     <div className={cx('flex flex-col items-center', size === 'hero' ? 'gap-3' : 'gap-2')}>
-      {label ? <p className={cx('label', tone === 'dark' && 'text-paper/50')}>{label}</p> : null}
+      {label ? <p className={cx('label', tone === 'dark' && 'text-ink/50')}>{label}</p> : null}
       <div
         className={cx(
           'font-mono font-medium leading-none tabular transition-colors duration-300',
@@ -49,7 +49,7 @@ export function TimerDisplay({
             : urgent
               ? 'text-gold anim-blink'
               : tone === 'dark'
-                ? 'text-paper'
+                ? 'text-ink'
                 : 'text-ink',
         )}
       >
