@@ -71,7 +71,7 @@ export function InvitePanel({ code, compact = false }: { code: string; compact?:
       <div className="flex w-full items-center gap-2">
         <button
           onClick={() => copy(url)}
-          className="flex h-10 flex-1 items-center gap-2 rounded-full border border-line bg-white/70 px-3 text-left text-[12px] text-stone transition-colors hover:border-ink/25 hover:text-ink"
+          className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-white/70 px-3 text-left text-[12px] text-stone transition-colors hover:border-ink/25 hover:text-ink"
         >
           {copied ? <Check size={14} className="shrink-0 text-accent" /> : <Copy size={14} className="shrink-0" />}
           <span className="truncate">{copied ? '링크를 복사했어요' : url.replace(/^https?:\/\//, '')}</span>

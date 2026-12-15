@@ -24,9 +24,9 @@ const COLORS = [
 ];
 
 const BRUSHES = [
-  { key: 'thin', label: '얇게', width: 5, dot: 'h-1.5 w-1.5' },
-  { key: 'normal', label: '보통', width: 14, dot: 'h-2.5 w-2.5' },
-  { key: 'thick', label: '굵게', width: 30, dot: 'h-3.5 w-3.5' },
+  { key: 'thin', label: '얇게', width: 5, dot: 'h-2 w-2' },
+  { key: 'normal', label: '보통', width: 14, dot: 'h-3 w-3' },
+  { key: 'thick', label: '굵게', width: 30, dot: 'h-4 w-4' },
 ];
 
 const TOOLS: Array<{ key: Tool; label: string; icon: typeof Pen }> = [
