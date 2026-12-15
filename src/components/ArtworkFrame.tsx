@@ -45,7 +45,7 @@ export function ArtworkFrame({
           highlight && 'ring-2 ring-accent/60',
         )}
       >
-        <div className="relative aspect-square overflow-hidden bg-[#fffdf9]">
+        <div className="relative aspect-square overflow-hidden bg-white">
           <img
             src={artwork.imageData}
             alt={artwork.caption ? `${artwork.nickname}의 작품 — ${artwork.caption}` : `${artwork.nickname}의 작품`}
@@ -107,14 +107,14 @@ export function PendingFrame({
   return (
     <div>
       <div className="frame-mat relative p-[10px] sm:p-3">
-        <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-[#fffdf9]">
-          <div className="absolute inset-3 border border-dashed border-line" />
-          <div className="relative flex flex-col items-center gap-2 text-stone">
+        <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-white">
+          <div className="absolute inset-3 border border-dashed border-[#cbd5e1]" />
+          <div className="relative flex flex-col items-center gap-2 text-[#64748b]">
             <div className="flex gap-1">
               {[0, 1, 2].map((i) => (
                 <span
                   key={i}
-                  className="anim-pulse-dot h-1.5 w-1.5 rounded-full bg-stone-light"
+                  className="anim-pulse-dot h-1.5 w-1.5 rounded-full bg-[#94a3b8]"
                   style={{ animationDelay: `${i * 220}ms` }}
                 />
               ))}
@@ -125,7 +125,7 @@ export function PendingFrame({
       </div>
       <div className="placard mt-2.5 pt-2">
         <p className="label text-[10px]">No. {String(index + 1).padStart(2, '0')}</p>
-        <p className="mt-1 text-[14px] font-semibold text-stone-light">아직 걸리지 않은 액자</p>
+        <p className="mt-1 text-[14px] font-semibold text-stone">아직 걸리지 않은 액자</p>
         <p className="mt-0.5 truncate text-[12px] text-stone">{nickname}</p>
       </div>
     </div>

@@ -27,8 +27,8 @@ export function TimerDisplay({
           tone === 'dark'
             ? 'border-white/20 bg-white/10 text-paper'
             : urgent || done
-              ? 'border-accent/40 bg-accent-soft text-accent'
-              : 'border-line bg-white/70 text-ink',
+              ? 'border-gold/50 bg-[#3a2a0a] text-gold'
+              : 'border-line bg-surface text-ink',
         )}
       >
         <Clock size={13} className={done ? 'opacity-70' : undefined} />
@@ -45,9 +45,9 @@ export function TimerDisplay({
           'font-mono font-medium leading-none tabular transition-colors duration-300',
           size === 'hero' ? 'text-[clamp(72px,14vw,190px)]' : 'text-[clamp(44px,7vw,84px)]',
           done
-            ? 'text-accent'
+            ? 'text-gold'
             : urgent
-              ? 'text-accent anim-blink'
+              ? 'text-gold anim-blink'
               : tone === 'dark'
                 ? 'text-paper'
                 : 'text-ink',
@@ -63,12 +63,12 @@ export function TimerDisplay({
         )}
       >
         <div
-          className={cx('h-full rounded-full transition-[width] duration-200 ease-linear', done ? 'bg-accent' : urgent ? 'bg-accent' : 'bg-ink/70')}
+          className={cx('h-full rounded-full transition-[width] duration-200 ease-linear', done ? 'bg-gold' : urgent ? 'bg-gold' : 'bg-ink/75')}
           style={{ width: `${progress * 100}%` }}
         />
       </div>
       {done ? (
-        <p className={cx('text-[13px] font-semibold text-accent', tone === 'dark' && 'text-[#e7a37a]')}>
+        <p className={cx('text-[13px] font-semibold text-gold', tone === 'dark' && 'text-[#fde047]')}>
           시간 종료 — 마무리해 주세요
         </p>
       ) : null}

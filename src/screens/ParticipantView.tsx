@@ -115,7 +115,7 @@ export function ParticipantView({ code }: { code: string }) {
                 'hidden rounded-full border px-2.5 py-1 text-[11.5px] sm:inline',
                 room.phase === 'awards'
                   ? 'border-white/20 bg-white/10 text-paper/80'
-                  : 'border-line bg-white/70 text-ink-soft',
+                  : 'border-line bg-surface text-ink-soft',
               )}
             >
               {me.nickname}
@@ -237,7 +237,7 @@ function ParticipantTimer({ timerEndsAt }: { timerEndsAt: number }) {
     <span
       className={cx(
         'inline-flex h-8 items-center gap-1 rounded-full border px-2.5 font-mono text-[12px] tabular',
-        done || urgent ? 'border-accent/40 bg-accent-soft text-accent' : 'border-line bg-white/70 text-ink',
+        done || urgent ? 'border-gold/50 bg-[#3a2a0a] text-gold' : 'border-line bg-surface text-ink',
       )}
     >
       <TimerIcon size={12} />
@@ -295,7 +295,7 @@ function JoinInline({ code, onJoined }: { code: string; onJoined: (me: Me) => vo
             aria-label="닉네임"
             autoFocus
           />
-          {error ? <p className="text-[12.5px] font-medium text-accent">{error}</p> : null}
+          {error ? <p className="text-[12.5px] font-medium text-[#fca5a5]">{error}</p> : null}
           <Button type="submit" full size="lg" disabled={busy}>
             {busy ? <Loader2 size={16} className="animate-spin" /> : null}
             전시회 입장
@@ -493,8 +493,8 @@ function DrawingStage({
           {timeUp ? (
             <div className="mt-4 space-y-3">
               <div className="rounded-xl border border-accent/30 bg-accent-soft px-4 py-3 text-center">
-                <p className="text-[13px] font-semibold text-accent">시간 종료</p>
-                <p className="mt-1 text-[11.5px] leading-relaxed text-accent/80">
+                <p className="text-[13px] font-semibold text-gold">시간 종료</p>
+                <p className="mt-1 text-[11.5px] leading-relaxed text-[#fde047]/80">
                   그린 그림은 자동으로 출품됩니다. 잠시만 기다려 주세요.
                 </p>
               </div>
@@ -682,7 +682,7 @@ function GalleryStage({
                 onClick={() => setLightbox(artwork.id)}
                 aria-label={`${artwork.caption || '작품'} 크게 보기`}
               >
-                <div className="relative aspect-square w-full bg-[#efe9dd] p-3">
+                <div className="relative aspect-square w-full bg-white p-3">
                   <img
                     src={artwork.imageData}
                     alt={artwork.caption || `${artwork.nickname}의 작품`}
@@ -771,8 +771,8 @@ function ReactionRow({
             aria-pressed={active}
             className={cx(
               'flex flex-col items-center gap-1 rounded-xl border py-2 transition-all',
-              active ? 'border-accent/45 bg-accent-soft' : 'border-line bg-white/60',
-              !disabled && 'active:scale-95 hover:border-ink/25',
+              active ? 'border-accent/60 bg-accent-soft' : 'border-line bg-white/[0.04]',
+              !disabled && 'active:scale-95 hover:border-accent/40',
               disabled && 'opacity-50',
             )}
           >

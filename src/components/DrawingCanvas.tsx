@@ -6,7 +6,7 @@ import { cx } from './ui';
 type Tool = 'pen' | 'highlighter' | 'eraser';
 
 const CANVAS_SIZE = 1080;
-const BACKGROUND = '#fffdf9';
+const BACKGROUND = '#ffffff';
 
 const COLORS = [
   { name: '잉크', value: '#1f1d1a' },
@@ -250,7 +250,7 @@ export const DrawingCanvas = React.forwardRef<DrawingCanvasHandle, DrawingCanvas
 
     return (
       <div className={cx('select-none', className)}>
-        <div className="relative overflow-hidden rounded-2xl border border-line bg-[#fffdf9] shadow-[0_20px_44px_-38px_rgba(27,25,23,0.8)]">
+        <div className="relative overflow-hidden rounded-2xl border border-line bg-white shadow-[0_20px_44px_-38px_rgba(15,23,42,0.8)]">
           <canvas
             ref={canvasRef}
             width={CANVAS_SIZE}
@@ -263,7 +263,7 @@ export const DrawingCanvas = React.forwardRef<DrawingCanvasHandle, DrawingCanvas
             style={{ cursor: disabled ? 'default' : 'crosshair' }}
           />
           {isBlank && !disabled ? (
-            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-stone-light">
+            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-[#94a3b8]">
               <p className="text-[13px] font-medium">여기에 그려 주세요</p>
               <p className="text-[11px]">손가락이든 마우스든, 선 하나면 충분해요</p>
             </div>
@@ -287,8 +287,8 @@ export const DrawingCanvas = React.forwardRef<DrawingCanvasHandle, DrawingCanvas
                   className={cx(
                     'aspect-square rounded-full border transition-all duration-150',
                     selected
-                      ? 'scale-110 border-ink/50 ring-2 ring-ink/15 ring-offset-1 ring-offset-paper'
-                      : 'border-black/10 hover:scale-105',
+                      ? 'scale-110 border-white ring-2 ring-white/30 ring-offset-1 ring-offset-paper'
+                      : 'border-black/20 hover:scale-105',
                   )}
                   style={{ backgroundColor: item.value }}
                 />
@@ -297,7 +297,7 @@ export const DrawingCanvas = React.forwardRef<DrawingCanvasHandle, DrawingCanvas
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
-            <div className="flex items-center gap-1 rounded-full border border-line bg-white/70 p-1">
+            <div className="flex items-center gap-1 rounded-full border border-line bg-surface p-1">
               {BRUSHES.map((item, index) => (
                 <button
                   key={item.key}
@@ -307,7 +307,7 @@ export const DrawingCanvas = React.forwardRef<DrawingCanvasHandle, DrawingCanvas
                   title={item.label}
                   className={cx(
                     'inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors',
-                    brush === index ? 'bg-ink text-paper' : 'text-stone hover:bg-black/5 hover:text-ink',
+                    brush === index ? 'bg-ink text-paper' : 'text-stone hover:bg-white/10 hover:text-ink',
                   )}
                 >
                   <span className={cx('rounded-full bg-current', item.dot)} />
@@ -315,7 +315,7 @@ export const DrawingCanvas = React.forwardRef<DrawingCanvasHandle, DrawingCanvas
               ))}
             </div>
 
-            <div className="flex items-center gap-1 rounded-full border border-line bg-white/70 p-1">
+            <div className="flex items-center gap-1 rounded-full border border-line bg-surface p-1">
               {TOOLS.map((item) => {
                 const Icon = item.icon;
                 const active = tool === item.key;
@@ -328,7 +328,7 @@ export const DrawingCanvas = React.forwardRef<DrawingCanvasHandle, DrawingCanvas
                     title={item.label}
                     className={cx(
                       'inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors',
-                      active ? 'bg-ink text-paper' : 'text-stone hover:bg-black/5 hover:text-ink',
+                      active ? 'bg-ink text-paper' : 'text-stone hover:bg-white/10 hover:text-ink',
                     )}
                   >
                     <Icon size={15} />
@@ -344,7 +344,7 @@ export const DrawingCanvas = React.forwardRef<DrawingCanvasHandle, DrawingCanvas
                 disabled={undoCount <= 0}
                 aria-label="되돌리기"
                 title="되돌리기"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white/70 text-stone transition-colors hover:border-ink/25 hover:text-ink disabled:opacity-35"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-stone transition-colors hover:border-accent/50 hover:text-ink disabled:opacity-35"
               >
                 <Undo2 size={15} />
               </button>
@@ -353,7 +353,7 @@ export const DrawingCanvas = React.forwardRef<DrawingCanvasHandle, DrawingCanvas
                 onClick={resetCanvas}
                 aria-label="전체 지우기"
                 title="전체 지우기"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white/70 text-stone transition-colors hover:border-accent/40 hover:text-accent"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-stone transition-colors hover:border-accent/60 hover:text-accent"
               >
                 <Trash2 size={15} />
               </button>

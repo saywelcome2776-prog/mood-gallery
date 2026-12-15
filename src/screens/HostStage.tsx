@@ -200,7 +200,7 @@ export function HostStage({ code }: { code: string }) {
 
           <button
             onClick={() => setQrOpen(true)}
-            className="group flex items-center gap-2 rounded-full border border-line bg-white/70 px-3 py-1.5 transition-colors hover:border-ink/30"
+            className="group flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 transition-colors hover:border-accent/50"
             title="QR 크게 보기"
           >
             <span className="font-mono text-[17px] font-medium tracking-[0.22em] text-ink">{room.code}</span>
@@ -214,7 +214,7 @@ export function HostStage({ code }: { code: string }) {
             작품 {artworks.length}
           </div>
 
-          <nav className="mx-auto hidden items-center gap-1 rounded-full border border-line bg-white/50 p-1 md:flex">
+          <nav className="mx-auto hidden items-center gap-1 rounded-full border border-line bg-white/[0.04] p-1 md:flex">
             {PHASES.map((item, index) => {
               const activeIndex = PHASES.findIndex((p) => p.key === phase);
               const done = index < activeIndex;
@@ -293,7 +293,7 @@ export function HostStage({ code }: { code: string }) {
           </div>
         ) : null}
         {backend.mode === 'demo' ? (
-          <div className="border-t border-[#e6d29b] bg-[#fbf3df] px-6 py-1.5 text-center text-[11px] text-[#7a5c12]">
+          <div className="border-t border-[#1e3a5f] bg-[#0d2740] px-6 py-1.5 text-center text-[11px] text-[#93c5fd]">
             데모 모드 · 이 브라우저 안에서만 동기화됩니다
           </div>
         ) : null}
@@ -384,7 +384,7 @@ function MenuItem({
       onClick={onClick}
       className={cx(
         'flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-[13px] transition-colors',
-        danger ? 'text-accent hover:bg-accent-soft' : 'text-ink-soft hover:bg-wall/70 hover:text-ink',
+        danger ? 'text-[#fca5a5] hover:bg-[#3b122b]' : 'text-ink-soft hover:bg-white/[0.06] hover:text-ink',
       )}
     >
       {icon}
@@ -458,7 +458,7 @@ function LobbyView({
             {copied ? <span className="text-[11.5px] text-accent">복사했어요</span> : null}
           </div>
 
-          <div className="mt-10 rounded-2xl border border-line bg-white/45 p-5">
+          <div className="mt-10 rounded-2xl border border-line bg-white/[0.03] p-5">
             <p className="label">이렇게 진행돼요</p>
             <ol className="mt-3 space-y-2.5 text-[13px] text-ink-soft">
               <li className="flex gap-3">
@@ -505,10 +505,10 @@ function LobbyView({
                 participants.map((participant, index) => (
                   <span
                     key={participant.id}
-                    className="anim-up inline-flex items-center gap-1.5 rounded-full border border-line bg-white/80 px-2.5 py-1 text-[12px] text-ink-soft"
+                    className="anim-up inline-flex items-center gap-1.5 rounded-full border border-line bg-white/[0.06] px-2.5 py-1 text-[12px] text-ink-soft"
                     style={{ animationDelay: `${Math.min(index * 40, 400)}ms` }}
                   >
-                    <span className="pin-dot text-[#5c8a5c]" />
+                    <span className="pin-dot text-[#16a34a]" />
                     {participant.nickname}
                   </span>
                 ))
@@ -648,7 +648,7 @@ function GalleryView({
               반응 <span className="font-semibold text-ink">{state.reactions.length}</span>
             </span>
           </div>
-          <div className="flex items-center rounded-full border border-line bg-white/60 p-1">
+          <div className="flex items-center rounded-full border border-line bg-white/[0.04] p-1">
             {(['time', 'votes'] as const).map((mode) => (
               <button
                 key={mode}
@@ -697,7 +697,7 @@ function GalleryView({
 
 function EmptyWall({ text }: { text: string }) {
   return (
-    <div className="mt-10 flex min-h-[220px] items-center justify-center rounded-2xl border border-dashed border-line bg-white/30 px-6 text-center">
+    <div className="mt-10 flex min-h-[220px] items-center justify-center rounded-2xl border border-dashed border-line bg-white/[0.03] px-6 text-center">
       <p className="max-w-sm text-[13px] leading-relaxed text-stone">{text}</p>
     </div>
   );
@@ -725,11 +725,11 @@ export function Lightbox({
     <Modal open={Boolean(artwork)} onClose={onClose} width="xl">
       {artwork ? (
         <div className="grid gap-0 md:grid-cols-[1.35fr_1fr]">
-          <div className="relative flex items-center justify-center bg-[#efe9dd] p-4 sm:p-6">
+          <div className="relative flex items-center justify-center bg-wall p-4 sm:p-6">
             <button
               onClick={onClose}
               aria-label="닫기"
-              className="absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/80 text-ink-soft transition-colors hover:bg-white"
+              className="absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-paper transition-colors hover:bg-ink-soft"
             >
               <X size={17} />
             </button>
@@ -827,7 +827,7 @@ export function NewRoundModal({
                 onClick={() => setPresetKey(item.key)}
                 className={cx(
                   'rounded-xl border px-3 py-2.5 text-left text-[12.5px] font-medium transition-colors',
-                  presetKey === item.key ? 'border-ink bg-white text-ink' : 'border-line bg-white/40 text-stone hover:border-ink/25',
+                  presetKey === item.key ? 'border-accent/70 bg-accent-soft text-ink' : 'border-line bg-white/[0.03] text-stone hover:border-accent/40',
                 )}
               >
                 {item.key === 'custom' ? '직접 입력' : item.title}
@@ -855,7 +855,7 @@ export function NewRoundModal({
                 onClick={() => setTimerSeconds(seconds)}
                 className={cx(
                   'h-10 rounded-xl border text-[13px] font-semibold transition-colors',
-                  timerSeconds === seconds ? 'border-ink bg-ink text-paper' : 'border-line bg-white/50 text-ink-soft',
+                  timerSeconds === seconds ? 'border-ink bg-ink text-paper' : 'border-line bg-white/[0.03] text-ink-soft',
                 )}
               >
                 {seconds}초
@@ -930,7 +930,7 @@ export function PinModal({
             }}
           />
         </Field>
-        {error ? <p className="text-[12.5px] font-medium text-accent">{error}</p> : null}
+        {error ? <p className="text-[12.5px] font-medium text-[#fca5a5]">{error}</p> : null}
         <p className="text-[11.5px] leading-relaxed text-stone">
           수업이 끝나면 이 버튼으로 방을 정리하세요. 참여자 화면에는 종료 안내가 표시됩니다.
         </p>

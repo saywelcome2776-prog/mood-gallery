@@ -1,20 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f7f4ee;
-  --color-wall: #ece6db;
-  --color-surface: #fffdf9;
-  --color-ink: #1b1917;
-  --color-ink-soft: #3a352e;
-  --color-stone: #7a7264;
-  --color-stone-light: #a49b8b;
-  --color-line: #ded6c8;
-  --color-line-soft: #eae4d8;
-  --color-accent: #b0552f;
-  --color-accent-soft: #f2e2d7;
-  --color-gold: #c1902f;
-  --color-night: #14120f;
-  --color-night-soft: #221e19;
+  --color-paper: #0b1120;
+  --color-wall: #111827;
+  --color-surface: #172033;
+  --color-ink: #f8fafc;
+  --color-ink-soft: #cbd5e1;
+  --color-stone: #94a3b8;
+  --color-stone-light: #64748b;
+  --color-line: #2a3750;
+  --color-line-soft: #1e293b;
+  --color-accent: #ff2e93;
+  --color-accent-soft: #3b122b;
+  --color-gold: #fde047;
+  --color-danger: #fca5a5;
+  --color-night: #060b16;
+  --color-night-soft: #0f172a;
 
   --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
     "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
@@ -45,7 +46,7 @@ body {
 }
 
 ::selection {
-  background: #e8d3c4;
+  background: #1e3a5f;
 }
 
 /* ---------- typographic helpers ---------- */
@@ -71,16 +72,16 @@ body {
 .wall-texture {
   background-color: var(--color-paper);
   background-image:
-    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 62%),
-    radial-gradient(90% 70% at 50% 100%, rgba(178, 160, 132, 0.16), rgba(255, 255, 255, 0) 70%);
+    radial-gradient(110% 80% at 50% 0%, rgba(255, 46, 147, 0.16), rgba(11, 17, 32, 0) 60%),
+    radial-gradient(90% 70% at 50% 110%, rgba(56, 189, 248, 0.14), rgba(11, 17, 32, 0) 72%);
 }
 
 .frame-mat {
-  background: #fffdf9;
+  background: #ffffff;
   box-shadow:
-    0 0 0 1px rgba(27, 25, 23, 0.16),
-    0 1px 1px rgba(27, 25, 23, 0.06),
-    0 18px 30px -22px rgba(27, 25, 23, 0.55);
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 0 0 2px rgba(0, 0, 0, 0.35),
+    0 26px 44px -26px rgba(0, 0, 0, 0.95);
 }
 
 .frame-mat-hover {
@@ -90,15 +91,16 @@ body {
 .frame-mat-hover:hover {
   transform: translateY(-3px);
   box-shadow:
-    0 0 0 1px rgba(27, 25, 23, 0.2),
-    0 26px 40px -24px rgba(27, 25, 23, 0.6);
+    0 0 0 1px rgba(255, 46, 147, 0.85),
+    0 0 0 2px rgba(0, 0, 0, 0.35),
+    0 32px 50px -26px rgba(0, 0, 0, 1);
 }
 
 .night-wall {
   background-color: var(--color-night);
   background-image:
-    radial-gradient(80% 60% at 50% 0%, rgba(201, 162, 82, 0.2), rgba(20, 18, 15, 0) 70%),
-    radial-gradient(60% 50% at 50% 110%, rgba(176, 85, 47, 0.18), rgba(20, 18, 15, 0) 70%);
+    radial-gradient(80% 60% at 50% 0%, rgba(255, 46, 147, 0.2), rgba(6, 11, 22, 0) 70%),
+    radial-gradient(60% 50% at 50% 110%, rgba(56, 189, 248, 0.16), rgba(6, 11, 22, 0) 70%);
 }
 
 .placard {
@@ -258,7 +260,7 @@ canvas.touch-none {
 }
 
 .thin-scroll::-webkit-scrollbar-thumb {
-  background: rgba(27, 25, 23, 0.18);
+  background: rgba(148, 163, 184, 0.35);
   border-radius: 999px;
 }
 

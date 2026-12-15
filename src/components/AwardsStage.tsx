@@ -3,9 +3,9 @@ import type { AwardEntry, AwardResults } from '../lib/types';
 import { cx } from './ui';
 
 const PLACES = [
-  { place: 3, label: '3위', height: 'h-14', tone: 'bg-[#4a3f2f]' },
-  { place: 2, label: '2위', height: 'h-20', tone: 'bg-[#59503c]' },
-  { place: 1, label: '1위', height: 'h-28', tone: 'bg-[#6d5a2c]' },
+  { place: 3, label: '3위', height: 'h-14', tone: 'bg-[#1e293b]' },
+  { place: 2, label: '2위', height: 'h-20', tone: 'bg-[#334155]' },
+  { place: 1, label: '1위', height: 'h-28', tone: 'bg-[#ff2e93]' },
 ];
 
 function PlaceCard({
@@ -29,9 +29,9 @@ function PlaceCard({
         {revealed && entry ? (
           <div className={cx('anim-pop', isFirst && 'relative')}>
             {isFirst ? (
-              <div className="anim-glow pointer-events-none absolute -inset-6 rounded-full bg-[#c1902f]/25 blur-2xl" />
+              <div className="anim-glow pointer-events-none absolute -inset-6 rounded-full bg-[#ff2e93]/30 blur-2xl" />
             ) : null}
-            <div className="relative bg-[#f7f4ee] p-2 shadow-[0_24px_50px_-30px_rgba(0,0,0,0.9)]">
+            <div className="relative bg-white p-2 shadow-[0_24px_50px_-30px_rgba(0,0,0,0.9)]">
               <img
                 src={entry.artwork.imageData}
                 alt={entry.artwork.caption || `${entry.artwork.nickname}의 작품`}
@@ -57,7 +57,7 @@ function PlaceCard({
       <div className="min-h-[54px] text-center">
         {revealed && entry ? (
           <div className="anim-up">
-            <p className={cx('text-[14px] font-semibold leading-snug', isFirst ? 'text-[#f0d79a]' : 'text-paper/90')}>
+            <p className={cx('text-[14px] font-semibold leading-snug', isFirst ? 'text-[#fde047]' : 'text-paper/90')}>
               {entry.artwork.caption || '제목 없음'}
             </p>
             <p className="mt-1 text-[11.5px] text-paper/50">
@@ -80,7 +80,7 @@ function PlaceCard({
         <span
           className={cx(
             'font-mono text-[13px] tracking-[0.2em]',
-            isFirst && revealed ? 'text-[#f0d79a]' : 'text-paper/45',
+            isFirst && revealed ? 'text-[#fde047]' : 'text-paper/45',
           )}
         >
           {meta.label}
@@ -103,9 +103,9 @@ function SpecialCard({
 }) {
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
-      <p className="text-[12.5px] font-semibold tracking-tight text-[#e2c583]">{title}</p>
+      <p className="text-[12.5px] font-semibold tracking-tight text-[#fde047]">{title}</p>
       <div className="mt-3 flex items-center gap-3">
-        <div className="h-14 w-14 shrink-0 overflow-hidden rounded bg-[#f7f4ee] p-1">
+        <div className="h-14 w-14 shrink-0 overflow-hidden rounded bg-white p-1">
           {revealed && entry ? (
             <img
               src={entry.artwork.imageData}
@@ -163,7 +163,7 @@ export function AwardsStage({
           <p className="font-mono text-[10.5px] uppercase tracking-[0.3em] text-paper/40">
             Round {round} · Awards
           </p>
-          <p className="inline-flex items-center gap-1.5 text-[11px] text-[#e2c583]">
+          <p className="inline-flex items-center gap-1.5 text-[11px] text-[#fde047]">
             <Sparkles size={12} /> 마음 전시회
           </p>
         </div>
@@ -178,7 +178,7 @@ export function AwardsStage({
               {awards.ranked.length > 0 ? ` · 작품 ${awards.ranked.length}점` : ''}
             </p>
           </div>
-          <Crown size={host ? 44 : 30} className="shrink-0 text-[#e2c583]/40" strokeWidth={1.2} />
+          <Crown size={host ? 44 : 30} className="shrink-0 text-[#fde047]/40" strokeWidth={1.2} />
         </div>
 
         {!hasArtworks ? (
@@ -224,7 +224,7 @@ export function AwardsStage({
                   : '조금만 기다려 주세요 — 다음 수상자를 준비하고 있어요.'}
               </p>
             ) : (
-              <p className={cx('mt-8 text-center text-[#e2c583]/70', host ? 'text-[13px]' : 'text-[11.5px]')}>
+              <p className={cx('mt-8 text-center text-[#fde047]/80', host ? 'text-[13px]' : 'text-[11.5px]')}>
                 수고하셨습니다. 오늘의 마음이 여기 다 걸렸어요.
               </p>
             )}

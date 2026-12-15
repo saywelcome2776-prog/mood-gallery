@@ -59,8 +59,8 @@ export function InvitePanel({ code, compact = false }: { code: string; compact?:
 
   return (
     <div className={cx('flex w-full flex-col items-center', compact ? 'gap-3' : 'gap-5')}>
-      <div className={cx('rounded-2xl bg-white p-3 shadow-[0_18px_40px_-28px_rgba(27,25,23,0.7)]', compact && 'p-2')}>
-        <QRCodeSVG value={url} size={compact ? 148 : 232} level="M" marginSize={0} bgColor="#ffffff" fgColor="#1b1917" />
+      <div className={cx('rounded-2xl bg-white p-3 shadow-[0_18px_40px_-28px_rgba(15,23,42,0.6)]', compact && 'p-2')}>
+        <QRCodeSVG value={url} size={compact ? 148 : 232} level="M" marginSize={0} bgColor="#ffffff" fgColor="#0b1120" />
       </div>
       <div className="text-center">
         <p className="label">방 코드 · Room</p>
@@ -71,7 +71,7 @@ export function InvitePanel({ code, compact = false }: { code: string; compact?:
       <div className="flex w-full items-center gap-2">
         <button
           onClick={() => copy(url)}
-          className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-white/70 px-3 text-left text-[12px] text-stone transition-colors hover:border-ink/25 hover:text-ink"
+          className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-white/[0.05] px-3 text-left text-[12px] text-stone transition-colors hover:border-accent/50 hover:text-ink"
         >
           {copied ? <Check size={14} className="shrink-0 text-accent" /> : <Copy size={14} className="shrink-0" />}
           <span className="truncate">{copied ? '링크를 복사했어요' : url.replace(/^https?:\/\//, '')}</span>
@@ -80,7 +80,7 @@ export function InvitePanel({ code, compact = false }: { code: string; compact?:
           href={url}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/70 text-stone transition-colors hover:border-ink/25 hover:text-ink"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/[0.05] text-stone transition-colors hover:border-accent/50 hover:text-ink"
           title="참여자 화면 미리 열기"
           aria-label="참여자 화면 미리 열기"
         >
@@ -98,7 +98,7 @@ export function BigQR({ code }: { code: string }) {
   return (
     <div className="flex flex-col items-center justify-center gap-6">
       <div className="w-full max-w-[min(58vh,560px)] rounded-3xl bg-white p-5 shadow-[0_40px_80px_-50px_rgba(0,0,0,0.5)] [&>svg]:h-auto [&>svg]:w-full">
-        <QRCodeSVG value={url} size={560} level="M" marginSize={0} bgColor="#ffffff" fgColor="#1b1917" />
+        <QRCodeSVG value={url} size={560} level="M" marginSize={0} bgColor="#ffffff" fgColor="#0b1120" />
       </div>
       <div className="text-center">
         <p className="label">방 코드</p>

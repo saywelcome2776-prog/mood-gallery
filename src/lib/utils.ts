@@ -83,7 +83,7 @@ export interface ExportOptions {
  * data URL — small enough to live inside a single Firestore document.
  */
 export function canvasToDataUrl(source: HTMLCanvasElement, options: ExportOptions = {}): string {
-  const { maxSize = 1000, quality = 0.74, background = '#FFFDF9' } = options;
+  const { maxSize = 1000, quality = 0.74, background = '#FFFFFF' } = options;
   const scale = Math.min(1, maxSize / Math.max(source.width, source.height));
   const width = Math.max(1, Math.round(source.width * scale));
   const height = Math.max(1, Math.round(source.height * scale));

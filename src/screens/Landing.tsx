@@ -141,16 +141,16 @@ export function Landing() {
               </Badge>
             ) : (
               <Badge tone="neutral">
-                <CircleDot size={10} className="text-[#5c8a5c]" /> 실시간 연결
+                <CircleDot size={10} className="text-[#16a34a]" /> 실시간 연결
               </Badge>
             )}
           </div>
         </header>
 
         {(warning || (!configured && mode === 'demo')) && (
-          <div className="mt-5 rounded-2xl border border-[#e6d29b] bg-[#fbf3df] px-4 py-3 text-[12.5px] leading-relaxed text-[#7a5c12]">
+          <div className="mt-5 rounded-2xl border border-[#1e3a5f] bg-[#0d2740] px-4 py-3 text-[12.5px] leading-relaxed text-[#93c5fd]">
             <p className="font-semibold">{warning ? 'Firebase 연결을 확인해 주세요' : '지금은 데모 모드로 열려 있어요'}</p>
-            <p className="mt-1 text-[#8a6b21]">
+            <p className="mt-1 text-[#7dd3fc]">
               {warning ??
                 '이 브라우저 안에서만 저장돼 강사 무대와 참여자 화면을 같이 미리 볼 수 있어요. 실제 수업에서 여러 기기가 함께 쓰려면 README의 Firebase 연결 4단계만 마치면 됩니다.'}
             </p>
@@ -199,7 +199,7 @@ export function Landing() {
           </section>
 
           <section className="anim-up delay-2 w-full">
-            <Card className="overflow-hidden shadow-[0_30px_70px_-52px_rgba(27,25,23,0.65)]">
+            <Card className="overflow-hidden shadow-[0_30px_70px_-40px_rgba(0,0,0,0.85)]">
               <div className="flex border-b border-line-soft">
                 <button
                   onClick={() => setTab('join')}
@@ -238,7 +238,7 @@ export function Landing() {
                       maxLength={4}
                       placeholder="0000"
                       aria-label="방 코드"
-                      className="h-16 w-full rounded-xl border border-line bg-white/80 px-4 text-center font-mono text-[34px] tracking-[0.3em] text-ink placeholder:text-stone-light/60 focus:border-ink/40 focus:outline-none focus:ring-4 focus:ring-ink/[0.05]"
+                      className="h-16 w-full rounded-xl border border-line bg-surface px-4 text-center font-mono text-[34px] tracking-[0.3em] text-ink placeholder:text-stone-light/60 focus:border-accent/60 focus:outline-none focus:ring-4 focus:ring-accent/15"
                     />
                   </Field>
 
@@ -254,7 +254,7 @@ export function Landing() {
                     />
                   </Field>
 
-                  {joinError ? <p className="text-[12.5px] font-medium text-accent">{joinError}</p> : null}
+                  {joinError ? <p className="text-[12.5px] font-medium text-[#fca5a5]">{joinError}</p> : null}
 
                   <Button type="submit" size="lg" full disabled={joining}>
                     {joining ? <Loader2 size={16} className="animate-spin" /> : null}
@@ -280,8 +280,8 @@ export function Landing() {
                             className={cx(
                               'flex items-start gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-colors',
                               active
-                                ? 'border-ink/45 bg-white shadow-[0_10px_24px_-22px_rgba(27,25,23,0.9)]'
-                                : 'border-line bg-white/40 hover:border-ink/25',
+                                ? 'border-accent/70 bg-accent-soft shadow-[0_12px_26px_-20px_rgba(255,46,147,0.8)]'
+                                : 'border-line bg-white/[0.03] hover:border-accent/40',
                             )}
                           >
                             <span
@@ -329,7 +329,7 @@ export function Landing() {
                             'h-11 rounded-xl border text-[13.5px] font-semibold transition-colors',
                             timerSeconds === seconds
                               ? 'border-ink bg-ink text-paper'
-                              : 'border-line bg-white/50 text-ink-soft hover:border-ink/30',
+                              : 'border-line bg-white/[0.03] text-ink-soft hover:border-accent/40',
                           )}
                         >
                           {seconds}초
@@ -353,7 +353,7 @@ export function Landing() {
                     </div>
                   </Field>
 
-                  {hostError ? <p className="text-[12.5px] font-medium text-accent">{hostError}</p> : null}
+                  {hostError ? <p className="text-[12.5px] font-medium text-[#fca5a5]">{hostError}</p> : null}
 
                   <Button type="submit" size="lg" full variant="accent" disabled={creating}>
                     {creating ? <Loader2 size={16} className="animate-spin" /> : <Play size={15} />}
@@ -382,16 +382,16 @@ export function Landing() {
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 40" className={cx('h-9 w-9', className)} aria-hidden="true">
-      <rect width="40" height="40" rx="11" fill="#1b1917" />
-      <rect x="8" y="9" width="24" height="19" rx="1.6" fill="none" stroke="#f7f4ee" strokeWidth="1.6" />
+      <rect width="40" height="40" rx="11" fill="#f8fafc" />
+      <rect x="8" y="9" width="24" height="19" rx="1.6" fill="none" stroke="#0b1120" strokeWidth="1.6" />
       <path
         d="M11 24c2.6-4.6 4.4-7 6.2-7 1.9 0 2.5 3.1 4.4 3.1 1.8 0 2.5-5 5.4-5"
         fill="none"
-        stroke="#d9843f"
+        stroke="#ff2e93"
         strokeWidth="1.7"
         strokeLinecap="round"
       />
-      <rect x="16" y="31" width="8" height="1.7" rx="0.85" fill="#f7f4ee" />
+      <rect x="16" y="31" width="8" height="1.7" rx="0.85" fill="#0b1120" />
     </svg>
   );
 }

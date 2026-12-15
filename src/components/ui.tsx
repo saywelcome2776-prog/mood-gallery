@@ -9,10 +9,10 @@ type ButtonVariant = 'primary' | 'outline' | 'ghost' | 'accent' | 'dark';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-ink text-paper hover:bg-ink-soft active:scale-[0.985] shadow-[0_10px_24px_-16px_rgba(27,25,23,0.9)]',
-  accent: 'bg-accent text-white hover:bg-[#9d4a28] active:scale-[0.985] shadow-[0_10px_24px_-16px_rgba(176,85,47,0.9)]',
-  outline: 'bg-transparent text-ink border border-line hover:border-ink/35 hover:bg-white/60',
-  ghost: 'bg-transparent text-stone hover:text-ink hover:bg-black/[0.04]',
+  primary: 'bg-ink text-paper hover:bg-ink-soft active:scale-[0.985] shadow-[0_12px_26px_-16px_rgba(255,255,255,0.5)]',
+  accent: 'bg-accent text-white hover:bg-[#e01a7f] active:scale-[0.985] shadow-[0_12px_28px_-14px_rgba(255,46,147,0.75)]',
+  outline: 'bg-transparent text-ink border border-line hover:border-accent/50 hover:bg-white/[0.06]',
+  ghost: 'bg-transparent text-stone hover:text-ink hover:bg-white/[0.06]',
   dark: 'bg-white/10 text-paper border border-white/25 hover:bg-white/20 backdrop-blur',
 };
 
@@ -62,7 +62,7 @@ export function IconButton({
       aria-label={label}
       title={label}
       className={cx(
-        'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-white/70 text-ink-soft transition-colors hover:border-ink/30 hover:text-ink',
+        'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink-soft transition-colors hover:border-accent/50 hover:text-ink',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
         'disabled:cursor-not-allowed disabled:opacity-40',
         className,
@@ -98,7 +98,7 @@ export function Badge({
     neutral: 'bg-wall/80 text-ink-soft border-line',
     accent: 'bg-accent-soft text-accent border-accent/25',
     dark: 'bg-ink text-paper border-ink',
-    gold: 'bg-[#f6ecd4] text-[#8a6512] border-[#e6d29b]',
+    gold: 'bg-[#3a2a0a] text-[#fde047] border-[#6b5314]',
   } as const;
   return (
     <span
@@ -145,8 +145,8 @@ export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttribute
       <input
         ref={ref}
         className={cx(
-          'h-12 w-full rounded-xl border border-line bg-white/80 px-4 text-[15px] text-ink placeholder:text-stone-light',
-          'transition-colors focus:border-ink/40 focus:outline-none focus:ring-4 focus:ring-ink/[0.05]',
+          'h-12 w-full rounded-xl border border-line bg-surface px-4 text-[15px] text-ink placeholder:text-stone-light',
+          'transition-colors focus:border-accent/60 focus:outline-none focus:ring-4 focus:ring-accent/15',
           'disabled:opacity-50',
           className,
         )}
@@ -226,7 +226,7 @@ export function Modal({
               aria-label="닫기"
               className={cx(
                 'mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors',
-                dark ? 'text-paper/60 hover:bg-white/10 hover:text-paper' : 'text-stone hover:bg-black/5 hover:text-ink',
+                dark ? 'text-paper/60 hover:bg-white/10 hover:text-paper' : 'text-stone hover:bg-white/10 hover:text-ink',
               )}
             >
               <X size={18} />
@@ -245,7 +245,7 @@ export function Toast({ message, tone = 'info' }: { message: string | null; tone
     <div
       role="status"
       className={cx(
-        'fixed bottom-6 left-1/2 z-[70] max-w-[min(90vw,420px)] -translate-x-1/2 rounded-full px-5 py-2.5 text-center text-[12.5px] font-medium shadow-[0_18px_40px_-18px_rgba(27,25,23,0.8)] anim-up',
+        'fixed bottom-6 left-1/2 z-[70] max-w-[min(90vw,420px)] -translate-x-1/2 rounded-full px-5 py-2.5 text-center text-[12.5px] font-medium shadow-[0_18px_40px_-14px_rgba(0,0,0,0.9)] anim-up',
         tone === 'error' ? 'bg-accent text-white' : 'bg-ink text-paper',
       )}
     >
