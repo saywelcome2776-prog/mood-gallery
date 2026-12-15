@@ -144,19 +144,41 @@ export function HostStage({ code }: { code: string }) {
               <Button variant="dark" size="sm" onClick={() => setCloseOpen(true)}>
                 <Power size={13} /> 방 종료
               </Button>
-              <Button
-                variant={room.revealStage >= 4 ? 'dark' : 'accent'}
-                size="md"
-                onClick={advance}
-                disabled={room.revealStage >= 4 || busy || !canControl}
-              >
-                {busy ? <Loader2 size={15} className="animate-spin" /> : <Trophy size={15} />}
-                {room.revealStage >= 4 ? '모두 공개됨' : REVEAL_LABELS[room.revealStage] ?? '다음'}
+              <Button variant="dark" size="sm" onClick={() => setRoundOpen(true)} disabled={!canControl}>
+                <RotateCcw size={13} /> 새 라운드
               </Button>
+              {room.revealStage >= 4 ? (
+                <Button variant="accent" size="md" onClick={() => setRoundOpen(true)} disabled={!canControl}>
+                  <RotateCcw size={15} /> 새 라운드 시작
+                </Button>
+              ) : (
+                <Button variant="accent" size="md" onClick={advance} disabled={busy || !canControl}>
+                  {busy ? <Loader2 size={15} className="animate-spin" /> : <Trophy size={15} />}
+                  {REVEAL_LABELS[room.revealStage] ?? '다음'}
+                </Button>
+              )}
             </div>
           </div>
         </div>
         <PinModal open={closeOpen} onClose={() => setCloseOpen(false)} onSubmit={handleClearRoom} />
+        <NewRoundModal
+          open={roundOpen}
+          onClose={() => setRoundOpen(false)}
+          round={room.round + 1}
+          defaultPreset={room.presetKey}
+          defaultTimer={room.timerSeconds}
+          onSubmit={async (options) => {
+            if (!canControl) return;
+            try {
+              await backend.resetRound(code, room.round + 1, options);
+              setRoundOpen(false);
+              setSortMode('time');
+              showToast(`라운드 ${room.round + 1} 준비 완료 — 주제: ${options.topic}`);
+            } catch (e) {
+              showToast(explainFirestoreError(e), true);
+            }
+          }}
+        />
         <Toast message={toast} tone={toastError ? 'error' : 'info'} />
       </>
     );
