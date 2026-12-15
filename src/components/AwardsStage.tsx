@@ -105,7 +105,12 @@ function SpecialCard({
     <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
       <p className="text-[12.5px] font-semibold tracking-tight text-[#fde047]">{title}</p>
       <div className="mt-3 flex items-center gap-3">
-        <div className="h-14 w-14 shrink-0 overflow-hidden rounded bg-white p-1">
+        <div
+          className={cx(
+            'flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded',
+            revealed && entry ? 'bg-white p-1' : 'bg-white/[0.06] ring-1 ring-white/10',
+          )}
+        >
           {revealed && entry ? (
             <img
               src={entry.artwork.imageData}
@@ -114,9 +119,7 @@ function SpecialCard({
               draggable={false}
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center">
-              <span className="text-[11px] text-ink/25">?</span>
-            </div>
+            <span className="text-[11px] text-paper/25">?</span>
           )}
         </div>
         <div className="min-w-0">
@@ -159,7 +162,7 @@ export function AwardsStage({
   return (
     <div className="night-wall min-h-full text-paper">
       <div className={cx('mx-auto w-full', host ? 'max-w-[1180px] px-8 pb-28 pt-10' : 'max-w-md px-5 py-7')}>
-        <div className="flex items-center justify-between gap-4">
+        <div className={cx('flex items-center justify-between gap-4', host ? 'mx-auto max-w-[1040px]' : '')}>
           <p className="font-mono text-[10.5px] uppercase tracking-[0.3em] text-paper/40">
             Round {round} · Awards
           </p>
@@ -168,7 +171,7 @@ export function AwardsStage({
           </p>
         </div>
 
-        <div className="mt-4 flex items-end justify-between gap-6">
+        <div className={cx('mt-4 flex items-end justify-between gap-6', host ? 'mx-auto max-w-[1040px]' : '')}>
           <div>
             <h1 className={cx('font-semibold leading-none tracking-[-0.04em]', host ? 'text-[clamp(34px,4.4vw,52px)]' : 'text-[26px]')}>
               오늘의 시상식
@@ -188,7 +191,7 @@ export function AwardsStage({
           </div>
         ) : (
           <>
-            <div className={cx('mt-8 grid items-end gap-3 sm:gap-5', host ? 'grid-cols-3' : 'grid-cols-3')}>
+            <div className={cx('mx-auto mt-8 grid grid-cols-3 items-end gap-3 sm:gap-5', host ? 'max-w-[1040px]' : '')}>
               {[3, 2, 1].map((place) => (
                 <PlaceCard
                   key={place}
@@ -200,9 +203,9 @@ export function AwardsStage({
               ))}
             </div>
 
-            <div className="mt-8 h-px w-full bg-white/10" />
+            <div className={cx('mx-auto mt-8 h-px w-full bg-white/10', host ? 'max-w-[1040px]' : '')} />
 
-            <div className="mt-6">
+            <div className={cx('mt-6', host ? 'mx-auto max-w-[1040px]' : '')}>
               <p className="font-mono text-[10.5px] uppercase tracking-[0.28em] text-paper/35">Special Awards</p>
               <div className={cx('mt-3 grid gap-2.5', host ? 'grid-cols-3' : 'grid-cols-1')}>
                 {specials.map((item) => (

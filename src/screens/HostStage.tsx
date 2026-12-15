@@ -65,6 +65,10 @@ export function HostStage({ code }: { code: string }) {
     return map;
   }, [votes]);
 
+  React.useEffect(() => {
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [phase]);
+
   const showToast = React.useCallback((message: string, isError = false) => {
     setToast(message);
     setToastError(isError);

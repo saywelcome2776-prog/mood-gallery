@@ -42,6 +42,11 @@ export function ParticipantView({ code }: { code: string }) {
   }, []);
 
   const { room, artworks, participants, votes, reactions, loading } = state;
+  const phaseKey = room?.phase ?? 'none';
+
+  React.useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [phaseKey]);
 
   if (!me) {
     return <JoinInline code={code} onJoined={(value) => setMe(value)} />;
