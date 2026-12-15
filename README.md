@@ -24,94 +24,92 @@ npm run dev          # → http://localhost:5173
 Firebase를 아직 연결하지 않아도 **데모 모드**로 전체 화면이 그대로 동작합니다.
 (같은 브라우저의 다른 탭끼리 동기화되므로 강사 무대 + 참여자 화면을 바로 연습할 수 있어요.)
 
-실제 수업에서 여러 기기가 함께 쓰려면 아래 **1. Firebase 연결** 5단계만 하면 됩니다.
+> 이 저장소에는 이미 Firebase 웹 설정(`src/firebase-config.json`, 프로젝트 `mood-gallery-b9bde`)과 방 코드·QR 주소가 들어 있습니다.
+> 실제 수업에서 여러 기기가 함께 쓰려면 Firebase 콘솔에서 **Firestore 만들기 + 익명 로그인 켜기 + 규칙 게시** 세 가지만 남았습니다 → **2번 항목**.
 
 ---
 
-## 1. Firebase 연결 (5단계 · 약 10분)
+## 1. 지금 바로 배포 주소 만들기 (2클릭)
 
-### ① 프로젝트 만들기
-1. <https://console.firebase.google.com> 접속 → **프로젝트 추가**
-2. 이름은 자유 (예: `mood-gallery`) → Google Analytics는 꺼도 됩니다.
+빌드 결과물이 `gh-pages` 브랜치에 이미 올라가 있어서, 설정만 켜면 바로 주소가 생깁니다.
 
-### ② Firestore 데이터베이스 만들기
-1. 왼쪽 메뉴 **빌드 → Firestore Database → 데이터베이스 만들기**
-2. 위치: **asia-northeast3 (서울)** 권장
-3. 모드는 **프로덕션 모드**로 시작 (규칙은 ④에서 붙여넣습니다)
+1. <https://github.com/saywelcome2776-prog/mood-gallery/settings/pages> 접속
+2. **Build and deployment → Source: Deploy from a branch**
+3. **Branch: `gh-pages` / `(root)`** 선택 → **Save**
+4. 1~2분 뒤 → **<https://saywelcome2776-prog.github.io/mood-gallery/>**
 
-### ③ 익명 로그인 켜기 (필수)
-1. 왼쪽 메뉴 **빌드 → Authentication → 시작하기**
-2. **Sign-in method → 익명(Anonymous)** → 사용 설정 → 저장
+바뀐 내용을 다시 올릴 때는 `npm run build` 로 만든 `dist` 폴더를 `gh-pages` 브랜치에 다시 올리면 됩니다. (자동화는 아래 Actions 방식이 편합니다)
+
+### 자동 배포(Actions)를 쓰고 싶다면
+`.github/workflows/deploy.yml` 이 이미 준비되어 있지만, 지금 연결된 GitHub 권한에 **워크플로 파일 쓰기(workflows)** 권한이 없어 푸시되지 않았습니다. 아래 둘 중 하나로 추가하세요.
+
+- GitHub 웹에서 **Add file → Create new file** → `.github/workflows/deploy.yml` 경로로 파일을 붙여넣고 커밋
+- 또는 Pickle의 GitHub 연결에서 **Actions** 권한을 켠 뒤 다시 푸시
+
+그다음 **Settings → Pages → Source: GitHub Actions** 로 바꾸면 push 마다 자동 배포됩니다.
+(이때 `gh-pages` 브랜치는 지워도 됩니다.)
+
+---
+
+## 2. Firebase 콘솔에서 남은 3가지
+
+프로젝트 `mood-gallery-b9bde` 는 만들어져 있고, 앱 설정 값도 이미 연결되어 있습니다.
+다만 확인해 보니 **Authentication(익명 로그인)과 Firestore 데이터베이스가 아직 준비되지 않았습니다.** 이 상태에서는 앱이 자동으로 **데모 모드**로 열립니다(상단 노란 배너).
+
+1. **Firestore 만들기** — 빌드 → Firestore Database → 데이터베이스 만들기 → 위치 `asia-northeast3 (서울)` → 프로덕션 모드
+2. **익명 로그인 켜기** — 빌드 → Authentication → 시작하기 → Sign-in method → **익명(Anonymous)** → 사용 설정
+3. **보안 규칙 게시** — Firestore → 규칙 탭에 이 저장소의 [`firestore.rules`](./firestore.rules) 내용을 그대로 붙여넣고 **게시**
+4. **승인된 도메인 확인** — Authentication → Settings → 승인된 도메인에 `saywelcome2776-prog.github.io` 추가
 
 > 익명 로그인은 "강사가 방을 제어할 권한"을 구분하기 위해 씁니다. 참여자는 아무것도 가입하지 않습니다.
 
-### ④ 웹 앱 설정 값 복사
-1. 프로젝트 설정(⚙️) → **내 앱** → 웹 아이콘(`</>`)으로 앱 추가
-2. 표시되는 `firebaseConfig` 값을 복사한 뒤, 아래 둘 중 하나로 넣습니다.
+---
 
-**방법 A — 파일 (가장 간단)**
+## 3. Firebase 설정을 직접 바꾸고 싶다면
 
-```bash
-cp src/firebase-config.example.json src/firebase-config.json
-# 파일을 열어 apiKey, authDomain, projectId, appId … 를 붙여넣기
-```
-
-**방법 B — 환경변수**
+웹 앱 설정 값은 `src/firebase-config.json` 에 있습니다. 다른 프로젝트로 옮길 때는 아래 둘 중 하나로 넣습니다.
 
 ```bash
 cp .env.example .env.local
 # VITE_FIREBASE_API_KEY=... 형태로 채우기
 ```
 
-> 웹 앱 설정 값은 원래 공개되는 식별자입니다(비밀번호가 아님). 데이터 접근은 ⑤의 규칙이 지킵니다.
-
-### ⑤ 보안 규칙 게시
-1. Firestore Database → **규칙** 탭
-2. 이 저장소의 [`firestore.rules`](./firestore.rules) 내용을 **전부** 붙여넣기 → **게시**
-
-규칙 요약: 방·작품·반응은 읽기 공개, 쓰기는 자기 문서만, 단계 전환·초기화·삭제는 방을 만든 강사 계정만.
+> 웹 앱 설정 값은 원래 공개되는 식별자입니다(비밀번호가 아님). 데이터 접근은 `firestore.rules` 가 지킵니다.
 
 ### 확인
 앱 첫 화면 상단에 **`실시간 연결`** 배지가 보이면 성공입니다.
-`데모 모드`가 보이면 설정 값이나 ③(익명 로그인)을 다시 확인해 주세요. 자세한 원인은 화면 상단 노란 배너에 나옵니다.
+`데모 모드`가 보이면 위 3가지 중 빠진 것이 있다는 뜻이고, 화면 상단 노란 배너에 원인이 나옵니다.
 
 ---
 
-## 2. 배포
+## 4. 배포 (참고)
 
-### GitHub Pages (자동 배포 포함)
-이 저장소에는 `.github/workflows/deploy.yml` 이 들어 있어 `main` 브랜치에 푸시하면 자동 배포됩니다.
+이미 저장소 **<https://github.com/saywelcome2776-prog/mood-gallery>** 에 올라가 있습니다.
 
-1. GitHub에서 새 저장소를 만들고 이 폴더를 올립니다.
+- **가장 빠른 길**: `gh-pages` 브랜치 → Settings → Pages → *Deploy from a branch* → `gh-pages` /(root) → <https://saywelcome2776-prog.github.io/mood-gallery/>
+- **자동 배포**: `.github/workflows/deploy.yml` 을 웹에서 추가하고 Pages Source를 *GitHub Actions* 로 변경
 
-   ```bash
-   git init
-   git add .
-   git commit -m "마음 전시회 v1"
-   git branch -M main
-   git remote add origin https://github.com/<아이디>/mood-gallery.git
-   git push -u origin main
-   ```
+### 새로 clone 해서 직접 배포할 때
 
-2. 저장소 **Settings → Pages → Build and deployment → Source: GitHub Actions**
-3. (실시간 모드로 쓰려면) **Settings → Secrets and variables → Actions** 에 아래 6개를 추가
-   `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`,
-   `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID`
-   — 또는 `src/firebase-config.json` 을 그대로 커밋해도 됩니다.
-4. 1~2분 뒤 `https://<아이디>.github.io/mood-gallery/` 에서 열립니다.
-5. Firebase 콘솔 **Authentication → Settings → 승인된 도메인** 에 `<아이디>.github.io` 를 추가하세요. (빠뜨리면 참여자 입장이 막힙니다.)
-
-> `vite.config.ts` 는 `base: './'` 이라 하위 경로(`/mood-gallery/`)와 Vercel 루트 모두에서 그대로 동작합니다.
+```bash
+git clone https://github.com/saywelcome2776-prog/mood-gallery.git
+cd mood-gallery
+npm install
+npm run dev      # 로컬 개발
+npm run build    # dist/ 생성
+```
 
 ### Vercel
 1. <https://vercel.com/new> → 이 저장소 Import
 2. Framework **Vite**, Build `npm run build`, Output `dist`
-3. Environment Variables 에 `VITE_FIREBASE_*` 6개 입력 → Deploy
+3. Environment Variables 는 비워도 됩니다(`src/firebase-config.json` 사용)
 4. Firebase **승인된 도메인** 에 `xxx.vercel.app` 추가
+
+> `vite.config.ts` 는 `base: './'` 이라 하위 경로(`/mood-gallery/`)와 Vercel 루트 모두에서 그대로 동작합니다.
 
 ---
 
-## 3. 수업에서 쓰는 순서
+## 5. 수업에서 쓰는 순서
 
 1. 배포된 주소를 노트북에서 엽니다.
 2. 첫 화면 오른쪽 **강사 · 새 무대 열기** 탭 →
@@ -133,7 +131,7 @@ cp .env.example .env.local
 
 ---
 
-## 4. 화면별 기능
+## 6. 화면별 기능
 
 ### 랜딩 (`/`)
 - 참여자 입장: 4자리 코드(QR이면 자동 입력) + 닉네임 → **전시회 입장**
@@ -165,7 +163,7 @@ cp .env.example .env.local
 
 ---
 
-## 5. 파일 구조
+## 7. 파일 구조
 
 ```
 mood-gallery/
@@ -219,7 +217,7 @@ rooms/{roomId}/reactions/{artworkId__emoji__participantId}
 
 ---
 
-## 6. 문제 해결
+## 8. 문제 해결
 
 | 증상 | 원인 / 해결 |
 | --- | --- |
@@ -232,7 +230,7 @@ rooms/{roomId}/reactions/{artworkId__emoji__participantId}
 
 ---
 
-## 7. 개발 명령
+## 9. 개발 명령
 
 ```bash
 npm run dev        # 개발 서버 (포트 5173)
