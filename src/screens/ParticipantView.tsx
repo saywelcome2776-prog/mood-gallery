@@ -662,7 +662,7 @@ function GalleryStage({
         </p>
       </div>
 
-      <div className="mt-3 rounded-xl border border-line bg-white/60 px-4 py-3">
+      <div className="mt-3 rounded-xl border border-line bg-white/[0.04] px-4 py-3">
         <p className="text-[12px] leading-relaxed text-stone">
           {myVoteId
             ? '투표했어요. 다른 작품을 누르면 표를 옮길 수 있습니다.'
@@ -695,7 +695,7 @@ function GalleryStage({
                     className="h-full w-full object-contain"
                     draggable={false}
                   />
-                  <span className="absolute left-3 top-3 rounded-full bg-white/85 px-2 py-0.5 font-mono text-[10px] tracking-[0.16em] text-ink-soft">
+                  <span className="absolute left-3 top-3 rounded-full bg-ink/90 px-2 py-0.5 font-mono text-[10px] tracking-[0.16em] text-paper">
                     No.{String(index + 1).padStart(2, '0')}
                   </span>
                   {isMine ? (
