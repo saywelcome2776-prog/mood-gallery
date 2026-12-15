@@ -55,7 +55,7 @@ export function ArtworkFrame({
           />
         </div>
         {isMine ? (
-          <span className="absolute right-1.5 top-1.5 rounded-full bg-ink/85 px-2 py-0.5 text-[10px] font-semibold text-paper">
+          <span className="absolute right-1.5 top-1.5 rounded-full bg-[#0b1120]/85 px-2 py-0.5 text-[10px] font-semibold text-white">
             내 작품
           </span>
         ) : null}

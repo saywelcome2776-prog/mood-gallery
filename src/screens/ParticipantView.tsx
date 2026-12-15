@@ -695,11 +695,11 @@ function GalleryStage({
                     className="h-full w-full object-contain"
                     draggable={false}
                   />
-                  <span className="absolute left-3 top-3 rounded-full bg-ink/90 px-2 py-0.5 font-mono text-[10px] tracking-[0.16em] text-paper">
+                  <span className="absolute left-3 top-3 rounded-full bg-[#0b1120]/90 px-2 py-0.5 font-mono text-[10px] tracking-[0.16em] text-white">
                     No.{String(index + 1).padStart(2, '0')}
                   </span>
                   {isMine ? (
-                    <span className="absolute right-3 top-3 rounded-full bg-ink/85 px-2 py-0.5 text-[10px] font-semibold text-paper">
+                    <span className="absolute right-3 top-3 rounded-full bg-[#0b1120]/85 px-2 py-0.5 text-[10px] font-semibold text-white">
                       내 작품
                     </span>
                   ) : null}
