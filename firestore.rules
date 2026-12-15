@@ -1,0 +1,81 @@
+rules_version = '2';
+
+// 마음 전시회 (Mood Gallery) — Firestore 보안 규칙
+//
+// 요약
+//  · 누구나 읽기: 방 코드만 알면 입장할 수 있게 방/참여자/작품/투표/반응은 공개 읽기
+//  · 참여자: 자기 문서만 만들고 지울 수 있음 (ownerUid = 로그인 uid)
+//  · 강사(방을 만든 uid): 방 단계·타이머 변경, 라운드 초기화, 전체 삭제
+//  · Firebase 콘솔 → Firestore Database → 규칙 탭에 이 내용을 그대로 붙여넣고 "게시"
+//
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function roomData(roomId) {
+      return get(/databases/$(database)/documents/rooms/$(roomId)).data;
+    }
+
+    function isHost(roomId) {
+      return signedIn() && roomData(roomId).hostUid == request.auth.uid;
+    }
+
+    // 새로 쓰는 문서의 주인 확인
+    function ownsNew() {
+      return signedIn() && request.resource.data.ownerUid == request.auth.uid;
+    }
+
+    // 이미 있는 문서의 주인 확인
+    function ownsExisting() {
+      return signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /rooms/{roomId} {
+      allow read: if true;
+
+      allow create: if signedIn()
+                    && request.resource.data.hostUid == request.auth.uid
+                    && request.resource.data.code == roomId
+                    && request.resource.data.phase == 'lobby';
+
+      // 단계 전환·타이머·시상 공개는 강사만
+      allow update: if isHost(roomId);
+      allow delete: if isHost(roomId);
+
+      match /participants/{participantId} {
+        allow read: if true;
+        allow create: if ownsNew();
+        allow update: if ownsExisting() || isHost(roomId);
+        allow delete: if ownsExisting() || isHost(roomId);
+      }
+
+      match /artworks/{artworkId} {
+        allow read: if true;
+        // 문서 id = 참여자 id → 한 사람당 작품 한 점 (다시 그리면 덮어쓰기)
+        allow create, update: if ownsNew() && request.resource.data.participantId == artworkId;
+        allow delete: if ownsExisting() || isHost(roomId);
+      }
+
+      match /votes/{voterId} {
+        allow read: if true;
+        // 문서 id = 투표자 id → 한 사람당 한 표 (다른 작품을 고르면 옮겨짐)
+        allow create, update: if ownsNew();
+        allow delete: if ownsExisting() || isHost(roomId);
+      }
+
+      match /reactions/{reactionId} {
+        allow read: if true;
+        allow create: if ownsNew();
+        allow delete: if ownsExisting() || isHost(roomId);
+      }
+    }
+
+    // 그 밖의 경로는 모두 차단
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
