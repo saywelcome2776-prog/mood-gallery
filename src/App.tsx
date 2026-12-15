@@ -40,6 +40,10 @@ export default function App() {
   const route = useHashRoute();
 
   React.useEffect(() => {
+    // 단계가 바뀔 때 항상 화면 맨 위부터 보이게 (프로젝터/폰 공통)
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+
     let alive = true;
     loadBackend().then((result) => {
       if (alive) setInfo(result);

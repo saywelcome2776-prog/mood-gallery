@@ -66,7 +66,8 @@ export function HostStage({ code }: { code: string }) {
   }, [votes]);
 
   React.useEffect(() => {
-    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'auto' });
+    const id = window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
+    return () => window.cancelAnimationFrame(id);
   }, [phase]);
 
   const showToast = React.useCallback((message: string, isError = false) => {

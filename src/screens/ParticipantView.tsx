@@ -45,7 +45,8 @@ export function ParticipantView({ code }: { code: string }) {
   const phaseKey = room?.phase ?? 'none';
 
   React.useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    const id = window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
+    return () => window.cancelAnimationFrame(id);
   }, [phaseKey]);
 
   if (!me) {
