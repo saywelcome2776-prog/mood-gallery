@@ -157,7 +157,7 @@ export function Landing() {
           </div>
         )}
 
-        <div className="mt-8 grid flex-1 items-start gap-10 lg:mt-14 lg:grid-cols-[1.05fr_minmax(380px,0.95fr)] lg:gap-16">
+        <div className="mt-8 grid flex-1 items-start gap-10 lg:mt-12 lg:grid-cols-[1.05fr_minmax(380px,0.95fr)] lg:items-center lg:gap-16">
           <section className="anim-up">
             <p className="label">Icebreaking · 20대 이상 성인 워크숍</p>
             <h1 className="mt-4 text-[clamp(40px,7.2vw,68px)] font-semibold leading-[0.98] tracking-[-0.045em]">
