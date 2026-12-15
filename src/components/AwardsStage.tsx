@@ -80,7 +80,7 @@ function PlaceCard({
         <span
           className={cx(
             'font-mono text-[13px] tracking-[0.2em]',
-            isFirst && revealed ? 'text-[#fde047]' : 'text-ink/45',
+            isFirst && revealed ? 'text-white' : revealed ? 'text-ink/70' : 'text-ink/35',
           )}
         >
           {meta.label}
